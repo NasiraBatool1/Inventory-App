@@ -11,7 +11,7 @@
 
 <ion-content class="ion-padding">
 
-  <!-- Loading Spinner -->
+  <!-- Loading Spinner for initial load -->
   <ion-spinner *ngIf="loading" name="crescent" class="spinner-center"></ion-spinner>
 
   <!-- Items List -->
@@ -31,18 +31,15 @@
         </ion-button>
       </ion-card-content>
     </ion-card>
-  </ion-list>
-  <!-- Edit Item Modal -->
-<ion-modal [isOpen]="showEditModal" backdropDismiss="false">
-  <ng-template>
-    <app-update-item
-      [item]="selectedItem"
-      (itemUpdated)="reloadItems()"
-      (closeModal)="closeEditModal()">
-    </app-update-item>
-  </ng-template>
-</ion-modal>
 
+    <!-- Infinite Scroll -->
+    <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
+      <ion-infinite-scroll-content
+        loadingSpinner="crescent"
+        loadingText="Loading more items...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </ion-list>
 
   <!-- Empty State -->
   <ng-template #emptyState>
@@ -52,13 +49,21 @@
     </div>
   </ng-template>
 
-  <!-- Add Item Modal -->
-  <ion-modal [isOpen]="showAddModal" backdropDismiss="false">
-    <ng-template>
-      <app-add-item (itemAdded)="reloadItems()" (closeModal)="closeAddModal()"></app-add-item>
-    </ng-template>
-  </ion-modal>
-
-
-
 </ion-content>
+
+<!-- Modals should be outside ion-content -->
+<ion-modal [isOpen]="showAddModal" backdropDismiss="false">
+  <ng-template>
+    <app-add-item (itemAdded)="reloadItems()" (closeModal)="closeAddModal()"></app-add-item>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="showEditModal" backdropDismiss="false">
+  <ng-template>
+    <app-update-item
+      [item]="selectedItem"
+      (itemUpdated)="reloadItems()"
+      (closeModal)="closeEditModal()">
+    </app-update-item>
+  </ng-template>
+</ion-modal>
