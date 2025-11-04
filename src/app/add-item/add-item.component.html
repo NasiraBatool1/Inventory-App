@@ -9,19 +9,33 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-item>
-    <ion-label position="floating">Name</ion-label>
-    <ion-input [(ngModel)]="newItem.name"></ion-input>
-  </ion-item>
+<ion-content class="ion-padding add-item-content" fullscreen>
 
-  <ion-item>
-    <ion-label position="floating">Price</ion-label>
-    <ion-input type="number" [(ngModel)]="newItem.price"></ion-input>
-  </ion-item>
+  <div >
 
-  <ion-button expand="block" color="primary" (click)="addItem()" [disabled]="loading" class="ion-margin-top">
-    <ion-spinner *ngIf="loading" slot="start"></ion-spinner>
-    Add Item
-  </ion-button>
+    <!-- Name Input -->
+    <ion-item>
+      <ion-label position="floating">Name</ion-label>
+      <ion-input [(ngModel)]="newItem.name" required></ion-input>
+    </ion-item>
+
+    <!-- Price Input -->
+    <ion-item>
+      <ion-label position="floating">Price</ion-label>
+      <ion-input type="number" [(ngModel)]="newItem.price" required></ion-input>
+    </ion-item>
+
+    <!-- Add Button -->
+    <ion-button
+      expand="block"
+      color="primary"
+      (click)="addItem()"
+      [disabled]="loading || !newItem.name || !newItem.price"
+      class="ion-margin-top">
+      <ion-spinner *ngIf="loading" slot="start"></ion-spinner>
+      Add Item
+    </ion-button>
+
+  </div>
+
 </ion-content>

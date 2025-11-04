@@ -15,7 +15,7 @@ export class AddItemComponent {
   @Output() itemAdded = new EventEmitter<void>();
   @Output() closeModal = new EventEmitter<void>();
 
-  newItem = { name: '', price: '' };
+  newItem = { name: '', price: 0 };
   loading = false;
 
   constructor(private listService: ListService) {}

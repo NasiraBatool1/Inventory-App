@@ -23,7 +23,7 @@
       </ion-card-header>
 
       <ion-card-content class="card-actions">
-        <ion-button fill="outline" color="success" size="small" (click)="editItem(item)">
+        <ion-button fill="outline" color="success" size="small" (click)="updateItem(item)">
           <ion-icon slot="start" name="create-outline"></ion-icon> Edit
         </ion-button>
         <ion-button fill="outline" color="danger" size="small" (click)="deleteItem(item.id)">
@@ -32,6 +32,17 @@
       </ion-card-content>
     </ion-card>
   </ion-list>
+  <!-- Edit Item Modal -->
+<ion-modal [isOpen]="showEditModal" backdropDismiss="false">
+  <ng-template>
+    <app-update-item
+      [item]="selectedItem"
+      (itemUpdated)="reloadItems()"
+      (closeModal)="closeEditModal()">
+    </app-update-item>
+  </ng-template>
+</ion-modal>
+
 
   <!-- Empty State -->
   <ng-template #emptyState>
@@ -47,5 +58,7 @@
       <app-add-item (itemAdded)="reloadItems()" (closeModal)="closeAddModal()"></app-add-item>
     </ng-template>
   </ion-modal>
+
+
 
 </ion-content>

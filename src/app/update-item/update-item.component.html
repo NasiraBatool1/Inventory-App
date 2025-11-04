@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Edit Item</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding update-item-content" fullscreen>
+  <ion-item>
+    <ion-label position="floating">Name</ion-label>
+    <ion-input [(ngModel)]="item.name"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Price</ion-label>
+    <ion-input type="number" [(ngModel)]="item.price"></ion-input>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    color="primary"
+    (click)="updateItem()"
+    [disabled]="loading || !item.name || !item.price"
+    class="ion-margin-top">
+    <ion-spinner *ngIf="loading" slot="start"></ion-spinner>
+    Update Item
+  </ion-button>
+</ion-content>

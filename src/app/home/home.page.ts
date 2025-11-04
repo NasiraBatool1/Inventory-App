@@ -15,15 +15,12 @@ import { UpdateItemComponent } from '../update-item/update-item.component';
   imports: [IonicModule, FormsModule, CommonModule, AddItemComponent, UpdateItemComponent],
 })
 export class HomePage implements OnInit {
-openEditdModal() {
-throw new Error('Method not implemented.');
-}
+
   items: any[] = [];
-  editingId: number | null = null;
   loading = false;
   showAddModal = false; // Controls Add Item modal
   showEditModal= false;
-
+  selectedItem: any = null;
 
   constructor(private listService: ListService, private toastCtrl: ToastController) {}
 
@@ -57,23 +54,16 @@ throw new Error('Method not implemented.');
   }
 
 
-  selectedItem: any = null;
+  // Called when Edit is clicked
+  updateItem(item: any) {
+    this.selectedItem = { ...item }; // make a copy
+    this.showEditModal = true;
+  }
 
-editItem(item: any) {
-  this.selectedItem = item;
-  this.showEditModal = true;
-}
-
-closeEditModal() {
-  this.showEditModal = false;
-  this.selectedItem = null;
-}
-
-updateItem(updatedItem: any) {
-  // Update your item in the items array
-  const index = this.items.findIndex(i => i.id === updatedItem.id);
-  if (index > -1) this.items[index] = updatedItem;
-}
+  closeEditModal() {
+    this.showEditModal = false;
+    this.selectedItem = null;
+  }
 
   // Delete item
   deleteItem(id: number) {
