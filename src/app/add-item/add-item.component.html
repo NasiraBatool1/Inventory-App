@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Add New Item</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="floating">Name</ion-label>
+    <ion-input [(ngModel)]="newItem.name"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Price</ion-label>
+    <ion-input type="number" [(ngModel)]="newItem.price"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" color="primary" (click)="addItem()" [disabled]="loading" class="ion-margin-top">
+    <ion-spinner *ngIf="loading" slot="start"></ion-spinner>
+    Add Item
+  </ion-button>
+</ion-content>

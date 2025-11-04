@@ -1,20 +1,51 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>My Inventory</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openAddModal()">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <!-- Loading Spinner -->
+  <ion-spinner *ngIf="loading" name="crescent" class="spinner-center"></ion-spinner>
+
+  <!-- Items List -->
+  <ion-list *ngIf="items.length > 0; else emptyState">
+    <ion-card *ngFor="let item of items" class="item-card">
+      <ion-card-header>
+        <ion-card-title>{{ item.name }}</ion-card-title>
+        <ion-card-subtitle>${{ item.price }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content class="card-actions">
+        <ion-button fill="outline" color="success" size="small" (click)="editItem(item)">
+          <ion-icon slot="start" name="create-outline"></ion-icon> Edit
+        </ion-button>
+        <ion-button fill="outline" color="danger" size="small" (click)="deleteItem(item.id)">
+          <ion-icon slot="start" name="trash-outline"></ion-icon> Delete
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- Empty State -->
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <ion-icon name="folder-open-outline" size="large"></ion-icon>
+      <p>No items yet. Click the <strong>+</strong> button to add new items!</p>
+    </div>
+  </ng-template>
+
+  <!-- Add Item Modal -->
+  <ion-modal [isOpen]="showAddModal" backdropDismiss="false">
+    <ng-template>
+      <app-add-item (itemAdded)="reloadItems()" (closeModal)="closeAddModal()"></app-add-item>
+    </ng-template>
+  </ion-modal>
+
 </ion-content>
